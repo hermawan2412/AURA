@@ -33,6 +33,7 @@ cek('pegawai: nomor register', $d['nomor'] === 'IZN/2026/1', $d['nomor']);
 cek('pegawai: PDF ada & hash cocok', is_file(D::pathPdf($d)) && hash_file('sha256', D::pathPdf($d)) === $d['sha256']);
 $nilai = json_decode($d['snapshot_nilai'], true);
 cek('pegawai: waktu izin eksplisit', strpos($nilai['waktu_izin'], 'Jumat, 20 November 2026, pukul 14.00 WITA s.d. 15.30 WITA') === 0, $nilai['waktu_izin']);
+cek('pegawai: judul keluar kantor', $nilai['jenis_judul'] === 'KELUAR KANTOR', $nilai);
 cek('pegawai: mengetahui Wakil', $nilai['mengetahui_nama_lengkap'] === 'Uji Wakil', $nilai);
 cek('pegawai: jabatan mengetahui otomatis', $nilai['mengetahui_jabatan'] === 'Wakil Ketua Pengadilan Agama Rantau', $nilai);
 cek('pegawai: keterangan AURA', strpos($nilai['keterangan_aura'], 'Disetujui melalui AURA oleh Uji Panitera pada 20 November 2026 pukul 13.05 WITA') === 0, $nilai['keterangan_aura']);
@@ -58,6 +59,7 @@ putenv('AURA_SOFFICE');
 $d3 = D::render($db, $idHak);
 cek('A16 retry siap dengan nomor sama', $d3['status'] === 'siap' && $d3['nomor'] === $d['nomor'], $d3);
 $nilai = json_decode($d3['snapshot_nilai'], true);
+cek('hakim: judul pulang awal', $nilai['jenis_judul'] === 'PULANG AWAL' && $nilai['jenis_frasa'] === 'pulang awal', $nilai);
 cek('hakim: pulang awal tanpa jam kembali fiktif', $nilai['jam_selesai_izin'] === 'selesai jam kerja', $nilai);
 copy(D::pathPdf($d3), $contoh . '/contoh-izin-hakim.pdf');
 
@@ -75,7 +77,9 @@ $db->exec("UPDATE pegawai SET nama_lengkap = 'Uji Hakim Satu' WHERE id = 3");
 // Nomor register berurutan untuk surat berikutnya
 $idLagi = P::ajukan($db, 9, array('jenis' => 'pulang_awal', 'tanggal' => '2026-11-20', 'jam_mulai' => '16:00', 'alasan' => 'Menjemput anak di sekolah'), $jumat);
 P::setujui($db, 6, $idLagi, 1, '', $jumat);
-cek('nomor register berurutan', D::terbitkan($db, $idLagi, $jumat)['nomor'] === 'IZN/2026/3');
+$dLagi = D::terbitkan($db, $idLagi, $jumat);
+cek('nomor register berurutan', $dLagi['nomor'] === 'IZN/2026/3');
+copy(D::pathPdf($dLagi), $contoh . '/contoh-izin-pegawai-pulang-awal.pdf');
 
 echo $gagal === 0 ? "OK izin-dokumen (contoh PDF: $contoh)\n" : "$gagal gagal\n";
 exit($gagal === 0 ? 0 : 1);

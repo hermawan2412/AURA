@@ -238,6 +238,8 @@ class Dokumen
             'keperluan_izin' => $p['alasan'],
             'tanggal_surat' => Formatter::tanggalIndonesia($kini->format('Y-m-d')),
             'keterangan_aura' => $keterangan,
+            'jenis_judul' => $p['jenis'] === 'pulang_awal' ? 'PULANG AWAL' : 'KELUAR KANTOR',
+            'jenis_frasa' => $p['jenis'] === 'pulang_awal' ? 'pulang awal' : 'keluar kantor',
         );
         if ($varian === 'hakim') {
             return $umum + array(
@@ -253,7 +255,7 @@ class Dokumen
             'penerima_izin_jabatan' => (string) $p['pemohon_jabatan'],
             'penerima_izin_unit_kerja' => (string) $p['pemohon_unit_kerja'],
             'waktu_izin' => $hari . ', ' . Formatter::tanggalIndonesia($p['tanggal']) . ', pukul ' . $mulai . ' ' . $zona . ' s.d. '
-                . ($p['jam_kembali'] ? $selesai . ' ' . $zona : $selesai . ' (pulang awal)'),
+                . ($p['jam_kembali'] ? $selesai . ' ' . $zona : $selesai),
             // Mengetahui selalu Wakil (Routing hanya memberi 'wakil'); kosong = blok tidak tampil.
             'mengetahui_judul' => $p['mengetahui_nama'] !== null ? 'Mengetahui' : '',
             'mengetahui_jabatan' => $p['mengetahui_nama'] !== null ? 'Wakil Ketua Pengadilan Agama Rantau' : '',
