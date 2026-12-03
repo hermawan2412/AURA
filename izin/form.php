@@ -69,9 +69,11 @@ $tujuan = null;
 if ($rute && !isset($rute['error'])) {
     $tujuan = $pejabat[$rute['pemberi']];
 }
+$zona = \Aurat\Izin\Dokumen::ZONA_SINGKAT[$peng['zona_waktu']] ?? $peng['zona_waktu'];
 ?>
 
-<div class="iz-page iz-page--sempit">
+<div class="iz-page iz-page--pratinjau">
+<div class="iz-ajukan">
   <?php if ($galat !== ''): ?><div class="alert alert-error" role="alert"><?php echo h($galat); ?></div><?php endif; ?>
   <?php if ($peng['mode'] !== 'aktif'): ?><div class="alert alert-error" role="alert">Modul izin belum aktif atau sedang pemeliharaan.</div><?php endif; ?>
 
@@ -132,6 +134,8 @@ if ($rute && !isset($rute['error'])) {
       </div>
     </form>
   </div>
+<?php if ($pem && $tujuan) { require __DIR__ . '/_pratinjau.php'; } ?>
+</div>
 </div>
 
 <?php require __DIR__ . '/../views/layout_bawah.php'; ?>

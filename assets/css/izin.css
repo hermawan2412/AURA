@@ -101,6 +101,38 @@
 .iz-opsional{color:var(--ink-dim); font-weight:400;}
 .iz-tombol-bawah{display:flex; gap:8px; justify-content:flex-end; padding-top:8px;}
 
+/* ---------- Ajukan izin + pratinjau surat ---------- */
+.main:has(.iz-page--pratinjau) .topbar{max-width:1120px;}
+.iz-page--pratinjau{max-width:1120px;}
+.iz-ajukan{display:grid; grid-template-columns:minmax(0,640px) minmax(0,1fr); gap:32px; align-items:start;}
+.iz-pratinjau{position:sticky; top:24px; container-type:inline-size;}
+.iz-pratinjau-label{font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-dim); margin:0 0 8px;}
+.iz-pratinjau-label .redup{font-weight:400; text-transform:none; letter-spacing:0;}
+/* Kertas F4 selalu putih (juga di mode gelap); huruf ikut lebar kertas, sedikit di atas skala 12pt agar terbaca. */
+.iz-kertas{aspect-ratio:12191/18711; overflow:hidden; background:#fff; color:#1c1c1c; border:1px solid var(--border); border-radius:4px; box-shadow:var(--shadow-sm);
+  font-family:Arial,Helvetica,sans-serif; font-size:2.2cqi; line-height:1.45; padding:6% 6% 6% 11%;}
+.iz-kertas p{margin:0 0 1em;}
+.kts-kanan{margin-left:55% !important;}
+.kts-kecil{font-size:.85em;}
+.kts-rata{text-align:justify;}
+.kts-judul{text-align:center; font-weight:700; margin:3em 0 3em !important;}
+.kts-judul--besar{font-size:1.15em; margin:1.5em 0 !important;}
+.kts-tabel{border-collapse:collapse; margin:0 0 1.5em; width:100%; min-width:0;}
+.iz-kertas .kts-tabel td{padding:.15em 0; vertical-align:top; font-size:inherit; border:0; background:none; color:inherit; white-space:normal; overflow-wrap:anywhere;}
+.kts-tabel td:first-child{width:26%;}
+.kts-tabel td:nth-child(2){width:1.2em;}
+.kts-tabel--hakim td:first-child{width:38%;}
+.kts-jarak{margin-top:2.5em !important;}
+.kts-ttd{margin-left:55%;}
+.kts-tahu{margin-top:1em;}
+.kts-ruang{height:4.5em;}
+.kts-kosong{color:#9aa0a6;}
+@media (max-width:1023px){
+  .iz-ajukan{grid-template-columns:minmax(0,1fr);}
+  .iz-pratinjau{display:none;}
+  .iz-page--pratinjau, .main:has(.iz-page--pratinjau) .topbar{max-width:640px;}
+}
+
 /* ---------- Pengaturan ---------- */
 .iz-atur{display:grid; grid-template-columns:200px minmax(0,1fr); gap:32px; align-items:start; max-width:1080px;}
 .iz-atur-nav{position:sticky; top:24px; display:grid; gap:4px;}

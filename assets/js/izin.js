@@ -114,11 +114,45 @@
       f.querySelector('#jam_kembali').required = keluar;
       f.querySelector('#jam_mulai').required = !sekarang;
     };
-    f.addEventListener('change', function () { kotor = true; atur(); });
-    f.addEventListener('input', function () { kotor = true; });
+    // Pratinjau surat di samping form: isi bagian [data-p] dari isian (textContent, tanpa HTML).
+    var pr = document.querySelector('.iz-pratinjau');
+    var HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    var BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    var isi = function (kunci, teks) {
+      pr.querySelectorAll('[data-p="' + kunci + '"]').forEach(function (el) {
+        el.textContent = teks || '…';
+        el.classList.toggle('kts-kosong', !teks);
+      });
+    };
+    var pratinjau = function () {
+      if (!pr) return;
+      var sekarang = f.querySelector('#mulai-sekarang').checked;
+      var pulang = f.querySelector('input[name=jenis]:checked').value === 'pulang_awal';
+      var zona = pr.dataset.zona;
+      var kini = new Date();
+      var dua = function (n) { return (n < 10 ? '0' : '') + n; };
+      var tgl = sekarang ? pr.dataset.hariIni : f.querySelector('#tanggal').value;
+      var hariTgl = '';
+      if (tgl) {
+        var d = new Date(tgl + 'T00:00:00');
+        hariTgl = HARI[d.getDay()] + ', ' + d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear();
+      }
+      var mulai = sekarang ? dua(kini.getHours()) + '.' + dua(kini.getMinutes()) : f.querySelector('#jam_mulai').value.replace(':', '.');
+      var kembali = f.querySelector('#jam_kembali').value.replace(':', '.');
+      var selesai = pulang ? 'selesai jam kerja' : (kembali ? kembali + ' ' + zona : '');
+      isi('judul', pulang ? 'PULANG AWAL' : 'KELUAR KANTOR');
+      isi('frasa', pulang ? 'pulang awal' : 'keluar kantor');
+      isi('hari-tanggal', hariTgl);
+      isi('jam', mulai && selesai ? mulai + ' s.d. ' + selesai : '');
+      isi('waktu', hariTgl && mulai && selesai ? hariTgl + ', pukul ' + mulai + ' ' + zona + ' s.d. ' + selesai : '');
+      isi('keperluan', f.querySelector('#alasan').value.trim());
+    };
+    f.addEventListener('change', function () { kotor = true; atur(); pratinjau(); });
+    f.addEventListener('input', function () { kotor = true; pratinjau(); });
     f.addEventListener('submit', function () { kotor = false; });
     window.addEventListener('beforeunload', function (e) { if (kotor) { e.preventDefault(); e.returnValue = ''; } });
     atur();
+    pratinjau();
   }
 
   // Tooltip grafik dasbor: hover/fokus kolom batang -> tampilkan data-tip di atasnya.
